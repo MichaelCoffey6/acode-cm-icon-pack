@@ -1,0 +1,21 @@
+{
+  "id": "mcoffey6.icons",
+  "fromId": "my.icons",
+  "name": "MCoffey6 Icons",
+  "main": "index.js",
+  "version": "0.0.1",
+  "readme": "readme.md",
+  "minVersionCode": 289,
+  "icon": "icon.png",
+  "files": [],
+  "keywords": [
+    "icons"
+  ],
+  "contributors": [],
+  "author": {
+    "name": "MichaelCoffey6",
+    "email": "coffeymichaelm@gmail.com",
+    "url": "https://github.com/MichaelCoffey6/acode-cm-icon-pack",
+    "github": "MichaelCoffey6"
+  }
+}

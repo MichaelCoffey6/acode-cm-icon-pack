@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <script type="module">
+    window.acode = {
+      async setPluginInit (id, fn) {
+        await fn('./').then(e => console.log('re', e))
+      },
+      setPluginUnmount() {},
+      require (mod) {
+        return ({
+          Url: {
+            join: (...str) => str.join('/').replace('https://localhost/__cdvfile_files-external__/plugins/mcoffey6.icons', '')
+          },
+          fs (path) {
+            return {
+              readFile: type => import(path, { with: { type } }).then(mod => mod.default)
+            }
+          },
+          fileIcons: { 
+            register: obj => console.log(obj) 
+          }
+        })[mod]
+      },
+    }
+
+    window.PLUGIN_DIR = "/"//"file:///storage/emulated/0/Android/data/com.foxdebug.acode/files/plugins"
+    console.log(
+    await import("./index.mjs")
+   );
+  </script>
+</head>
+<body>
+  <ul class="scroll folder-content file-tree">
+    <div class="list collapsible">
+      <div class="tile light" data-url="file:///data/user/0/com.foxdebug.acode/files/public/htmlMod/dist/assets/" data-name="assets" data-type="dir">
+        <span class="icon folder"></span>
+        <span class="text">assets</span>
+        <span class="tail"></span>
+      </div>
+      
+      <ul class="scroll folder-content file-tree">
+        <li class="tile" data-url="file:///data/user/0/com.foxdebug.acode/files/public/htmlMod/dist/assets/loli-pov.webp" data-name="loli-pov.webp" data-type="file">
+          <span class="file file_type_default file_type_text file_type_image"></span>
+          <span class="text">loli-pov.webp</span>
+          <span class="tail"></span>
+        </li>
+      </ul>
+    </div>
+    
+    <li class="tile" data-url="file:///data/user/0/com.foxdebug.acode/files/public/htmlMod/dist/cffy-viewer.html" data-name="cffy-viewer.html" data-type="file">
+      <span class="file file_type_default file_type_html file_type_html"></span>
+      <span class="text">cffy-viewer.html</span>
+      <span class="tail"></span>
+    </li>
+    
+    <li class="tile" data-url="file:///data/user/0/com.foxdebug.acode/files/public/htmlMod/dist/index.css" data-name="index.css" data-type="file">
+      <span class="file file_type_default file_type_css file_type_css"></span>
+      <span class="text">index.css</span>
+      <span class="tail"></span>
+    </li>
+    
+    <li class="tile" data-url="file:///data/user/0/com.foxdebug.acode/files/public/htmlMod/dist/index.html" data-name="index.html" data-type="file">
+      <span class="file file_type_default file_type_html file_type_html"></span>
+      <span class="text">index.html</span>
+      <span class="tail"></span>
+    </li>
+    
+    <li class="tile" data-url="file:///data/user/0/com.foxdebug.acode/files/public/htmlMod/dist/script.js" data-name="script.js" data-type="file">
+      <span class="file file_type_default file_type_javascript file_type_js"></span>
+      <span class="text">script.js</span>
+      <span class="tail"></span>
+    </li>
+
+    <li class="tile" data-url="file:///data/user/0/com.foxdebug.acode/files/public/htmlMod/src/index.tsx" data-name="index.tsx" data-type="file">
+      <span class="file file_type_default file_type_tsx file_type_tsx"></span>
+      <span class="text">index.tsx</span>
+      <span class="tail"></span>
+    </li>
+
+    <li class="tile" data-url="file:///data/user/0/com.foxdebug.acode/files/public/htmlMod/Bji.jsx" data-name="Bji.jsx" data-type="file">
+      <span class="file file_type_default file_type_jsx file_type_jsx"></span>
+      <span class="text">Bji.jsx</span>
+      <span class="tail"></span>
+    </li>
+
+    <li class="tile" data-url="file:///data/user/0/com.foxdebug.acode/files/public/htmlMod/package.json" data-name="package.json" data-type="file"><span class="file file_type_default file_type_text file_type_npm"></span><span class="text">package.json</span><span class="tail"></span></li>
+
+    <li class="tile" data-url="file:///data/user/0/com.foxdebug.acode/files/public/htmlMod/src/test.ts" data-name="test.ts" data-type="file"><span class="file file_type_default file_type_typescript file_type_typescript"></span><span class="text">test.ts</span><span class="tail"></span></li>
+
+    <li class="tile" data-url="file:///data/user/0/com.foxdebug.acode/files/public/htmlMod/global.d.ts" data-name="global.d.ts" data-type="file"><span class="file file_type_default file_type_text file_type_typescriptdef"></span><span class="text">global.d.ts</span><span class="tail"></span></li>
+    
+    <li class="tile" data-url="file:///data/user/0/com.foxdebug.acode/files/public/htmlMod/global.d.ts" data-name="vue.config.ts" data-type="file"><span class="file file_type_default file_type_text file_type_typescript"></span><span class="text">vue.config.ts</span><span class="tail"></span></li>
+  </ul>
+</body>
+</html>
