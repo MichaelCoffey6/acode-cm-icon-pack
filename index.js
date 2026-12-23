@@ -3,7 +3,7 @@
   var plugin_default = {
     id: "mcoffey6.icons",
     fromId: "my.icons",
-    name: "mcoffey6 icons",
+    name: "MCoffey6 Icons",
     main: "index.js",
     version: "0.0.1",
     readme: "readme.md",
@@ -15,11 +15,14 @@
     ],
     contributors: [],
     author: {
-      name: "arman"
+      name: "MichaelCoffey6",
+      email: "coffeymichaelm@gmail.com",
+      url: "https://github.com/MichaelCoffey6/acode-cm-icon-pack",
+      github: "MichaelCoffey6"
     }
   };
 
-  // my.icons/file-icons.json
+  // icons-list/file-icons.json
   var file_icons_default = [
     {
       name: "html",
@@ -4134,7 +4137,7 @@
     }
   ];
 
-  // my.icons/folder-icons.json
+  // icons-list/folder-icons.json
   var folder_icons_default = [
     {
       name: "folder-xml",
@@ -5739,17 +5742,18 @@
   ];
 
   // index.mjs
-  var iconsUrl = `https://localhost/__cdvfile_files-external__/plugins/${plugin_default.id}/icons`;
-  var icon_style = file_icons_default.map(({ name, file_name, file_extensions }) => [
-    create_styles(
-      name,
-      `.file.file_type_${name}`,
-      file_name?.map((_file_name) => `.tile[data-name="${_file_name}"]  > .file`) ?? [],
-      file_extensions?.map((file_extension) => `.tile[data-name$=".${file_extension}"]  > .file`) ?? []
-    )
-  ]).flat(Infinity).join("\n");
+  var Url = acode.require("Url");
+  var icons_url = Url.join(`https://localhost/__cdvfile_files-external__/plugins`, plugin_default.id, `icons`);
+  var icon_style = file_icons_default.map(({ name, file_name, file_extensions }) => create_styles(
+    false,
+    name,
+    `.file.file_type_${name}`,
+    file_name?.map((_file_name) => `.tile[data-name="${_file_name}"]  > .file`) ?? [],
+    file_extensions?.map((file_extension) => `.tile[data-name$=".${file_extension}"]  > .file`) ?? []
+  )).flat(Infinity).join("\n");
   var folder_icon_style = [
     create_styles(
+      true,
       "folder",
       `.list.collapsible.hidden > div[data-type="root"] > .icon.folder`,
       `.list.collapsible.hidden > div.tile[data-name][data-type="dir"] > .icon.folder`,
@@ -5757,6 +5761,7 @@
       `#file-browser > ul > li.tile[data-type="directory"]  > .icon.folder`
     ),
     create_styles(
+      true,
       "folder-open",
       `.list.collapsible > div[data-type="root"] > .icon.folder`,
       `.list.collapsible > div.tile[data-name][data-type="dir"] > .icon.folder`
@@ -5764,24 +5769,26 @@
     folder_icons_default.map(({ name, folder_name }) => folder_name.map(
       (val) => [
         create_styles(
+          true,
           name,
           `#file-browser > ul > li.tile[data-type="directory"][data-name="${val}"] > .icon.folder`,
           `#file-browser > ul > li.tile[data-type="dir"][data-name="${val}"] > .icon.folder`,
           `.list.collapsible.hidden > div.tile[data-name="${val}"][data-type="dir"] > .icon.folder`
         ),
         create_styles(
+          true,
           `${name}-open`,
           `.list.collapsible > div.tile[data-name="${val}"][data-type="dir"] > span.icon.folder`
         )
       ]
     ))
   ].flat(Infinity).join("\n");
-  function create_styles(name = "", ...classNames) {
+  function create_styles(is_folder = false, name = "", ...classNames) {
     const selectors = classNames.flat(Infinity).map((className) => className.concat("::before")).join(", ");
     return `${selectors} {
     display: inline-block;
     content: '' !important;
-    background-image: url("${iconsUrl}/${name}.svg") !important;
+    background-image: url("${icons_url}/${is_folder ? "folders/" : ""}${name}.svg") !important;
     background-size: contain;
     background-repeat: no-repeat;
     height: 1em;

@@ -2,23 +2,26 @@ import plugin from "./plugin.json" with { type: 'json' };
 import icons from "./icons-list/file-icons.json" with { type: 'json' };
 import folder_icons from "./icons-list/folder-icons.json" with { type: 'json' };
 
+/** @type {{ join (...args: string[]): string }} */
 const Url = acode.require('Url')
-const iconsUrl = Url.join(`https://localhost/__cdvfile_files-external__/plugins`, plugin.id, `icons`)
+const icons_url = Url.join(`https://localhost/__cdvfile_files-external__/plugins`, plugin.id, `icons`)
 
 const icon_style = icons
-  .map(({ name, file_name, file_extensions }) => ([
+  .map(({ name, file_name, file_extensions }) => (
     create_styles(
+      false,
       name,
       `.file.file_type_${name}`,
       
       file_name?.map(_file_name => `.tile[data-name="${_file_name}"]  > .file`) ?? [],
       
       file_extensions?.map(file_extension => `.tile[data-name$=".${file_extension}"]  > .file`) ?? []
-    ),
-  ])).flat(Infinity).join('\n');
+    )
+  )).flat(Infinity).join('\n');
 
 const folder_icon_style = [
   create_styles(
+    true,
     "folder",
     `.list.collapsible.hidden > div[data-type="root"] > .icon.folder`,
     `.list.collapsible.hidden > div.tile[data-name][data-type="dir"] > .icon.folder`,
@@ -27,6 +30,7 @@ const folder_icon_style = [
   ),
 
   create_styles(
+    true,
     "folder-open",
     `.list.collapsible > div[data-type="root"] > .icon.folder`,
     `.list.collapsible > div.tile[data-name][data-type="dir"] > .icon.folder`,
@@ -35,6 +39,7 @@ const folder_icon_style = [
   folder_icons.map(({ name, folder_name }) => folder_name.map(
     (val) => ([
       create_styles(
+        true,
         name,
         `#file-browser > ul > li.tile[data-type="directory"][data-name="${val}"] > .icon.folder`,
         `#file-browser > ul > li.tile[data-type="dir"][data-name="${val}"] > .icon.folder`,
@@ -42,6 +47,7 @@ const folder_icon_style = [
       ),
 
       create_styles(
+        true,
         `${name}-open`,
         `.list.collapsible > div.tile[data-name="${val}"][data-type="dir"] > span.icon.folder`,
       ),
@@ -50,7 +56,7 @@ const folder_icon_style = [
 ].flat(Infinity).join("\n")
 
 /** @param {string[]} classNames */
-function create_styles(name = '', ...classNames) {
+function create_styles(is_folder = false, name = '', ...classNames) {
   const selectors = classNames
     .flat(Infinity)
     .map(className => className.concat('::before'))
@@ -59,7 +65,7 @@ function create_styles(name = '', ...classNames) {
   return `${selectors} {
     display: inline-block;
     content: '' !important;
-    background-image: url("${iconsUrl}/${name}.svg") !important;
+    background-image: url("${icons_url}/${is_folder ? 'folders/' : ''}${name}.svg") !important;
     background-size: contain;
     background-repeat: no-repeat;
     height: 1em;
